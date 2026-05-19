@@ -1,0 +1,190 @@
+/* =========================================================================
+   Responsive overrides for The Sweatered Hen
+   Targets inline-style grids via attribute selectors so we don't need to
+   rewrite every component for mobile. Loaded after colors_and_type.css /
+   globals.css so these rules win without !important everywhere.
+   ========================================================================= */
+
+/* ---------- Tablet & below ---------- */
+@media (max-width: 900px) {
+
+  /* Section padding — pull big top/bottom paddings in */
+  section[style*="padding: 120px 0"],
+  section[style*="padding: 140px"],
+  section[style*="padding: 100px 0"],
+  section[style*="padding: 80px 0"] {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+  section[style*="120px 0 110px"] { padding: 64px 0 !important; }
+  section[style*="120px 0 80px"]  { padding: 64px 0 !important; }
+  section[style*="120px 0 60px"]  { padding: 64px 0 32px !important; }
+  section[style*="60px 0 120px"]  { padding: 32px 0 64px !important; }
+  section[style*="140px 0 100px"] { padding: 72px 0 56px !important; }
+  section[style*="140px 0 50px"]  { padding: 72px 0 32px !important; }
+
+  /* All multi-column grids → single column.
+     Note: we deliberately do NOT match "1fr auto" / "auto 1fr" here
+     because those are inline-row patterns (dish | price, icon | label,
+     step-number | body) that should stay inline on mobile. */
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: 1.1fr 1fr"],
+  [style*="grid-template-columns: 1.2fr 1fr"],
+  [style*="grid-template-columns: 1.3fr 1fr"],
+  [style*="grid-template-columns: 1.4fr 1fr"],
+  [style*="grid-template-columns: 1.05fr"],
+  [style*="grid-template-columns: 1fr 1.05fr"],
+  [style*="grid-template-columns: 1fr 1.1fr"],
+  [style*="grid-template-columns: 1fr 1.2fr"],
+  [style*="grid-template-columns: 1fr 1.4fr"],
+  [style*="grid-template-columns: repeat(2"],
+  [style*="grid-template-columns: repeat(3"],
+  [style*="grid-template-columns: repeat(4"],
+  [data-stack-mobile] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  /* Header grid — keep brand left, button right, hide center nav (hamburger replaces) */
+  header [style*="grid-template-columns: 1fr auto 1fr"] {
+    grid-template-columns: 1fr auto !important;
+    gap: 12px !important;
+  }
+  header nav[style*="display: flex; gap: 30px"] { display: none !important; }
+
+  /* Hero — slim hero padding and headline */
+  section[style*="background: var(--tsh-navy)"][style*="overflow: hidden"] > div[class="container"] {
+    padding: 80px 0 64px !important;
+    min-height: 0 !important;
+  }
+  section h1[style*="clamp(64px"] {
+    font-size: clamp(40px, 11vw, 64px) !important;
+  }
+  section h1[style*="clamp(56px"] {
+    font-size: clamp(38px, 10vw, 56px) !important;
+  }
+  section h1[style*="clamp(52px"] {
+    font-size: clamp(36px, 10vw, 52px) !important;
+  }
+
+  /* Story Room gallery — collapse the complex grid */
+  section [style*="grid-template-rows: 260px 260px"] {
+    grid-template-rows: auto !important;
+  }
+  section [style*="grid-template-rows: 260px 260px"] > img {
+    grid-row: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    height: auto !important;
+  }
+
+  /* Direction-rtl alternation (Specialties) — disable */
+  [style*='direction: "rtl"'],
+  [style*="direction: rtl"] {
+    direction: ltr !important;
+  }
+
+  /* Process step numbers — smaller */
+  [style*="font-size: 56px"][style*="font-style: italic"] {
+    font-size: 36px !important;
+  }
+
+  /* MenuTabs sticky bar — drop sticky on mobile so it doesn't take screen */
+  [role="tablist"][style*="position: sticky"] {
+    position: static !important;
+    margin-top: 0 !important;
+  }
+
+  /* Sticky panels — release on mobile */
+  [style*="position: sticky"][style*="top: 120px"] {
+    position: static !important;
+  }
+
+  /* Footer — 4-col goes 2-col on mobile (not 1) for tighter use of space */
+  footer [style*="grid-template-columns: 1.2fr 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+  footer > div > div[style*="grid-template-columns"] > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Reservations modal time-grid — keep at 3 cols on mobile */
+  [style*="grid-template-columns: repeat(auto-fill, minmax(86px"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* Reservation form 2-cols → 1-col */
+  form[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Section text-align right utilities → align left on mobile */
+  [style*="textAlign: \"right\""],
+  [style*="text-align: right"] {
+    text-align: left !important;
+  }
+
+  /* Hero secondary content alignment fixes */
+  [style*="alignItems: \"flex-end\""],
+  [style*="align-items: flex-end"] {
+    align-items: flex-start !important;
+  }
+
+  /* Tabs sticky position adjust */
+  [style*="top: 78"] { top: 60px !important; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  :root {
+    --gutter: 18px;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+
+  /* Even tighter section padding */
+  section[style*="padding: 120px 0"],
+  section[style*="padding: 140px"],
+  section[style*="padding: 100px 0"] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  /* Smaller serif headlines */
+  section h1[style*="clamp(64px"],
+  section h1[style*="clamp(56px"],
+  section h1[style*="clamp(52px"] {
+    font-size: 38px !important;
+    line-height: 1.02 !important;
+  }
+  section h2[style*="clamp(40px"],
+  section h2[style*="clamp(38px"],
+  section h2[style*="clamp(42px"],
+  section h2[style*="clamp(34px"] {
+    font-size: 30px !important;
+    line-height: 1.05 !important;
+  }
+
+  /* Hero logo smaller / hidden */
+  section img[style*="width: 140px"][style*="height: 140px"] {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  /* Quote display size */
+  p[style*="clamp(28px, 3.4vw"] { font-size: 22px !important; }
+
+  /* Button stack */
+  [style*="display: flex"][style*="gap: 12"] > button { flex: 1 1 100%; justify-content: center; }
+}
+
+
+/* ---------- Visibility helpers (used by Header) ---------- */
+@media (min-width: 901px) {
+  [data-mobile-only] { display: none !important; }
+}
+@media (max-width: 900px) {
+  [data-desktop-only] { display: none !important; }
+  button[data-mobile-only] { display: inline-flex !important; align-items: center; justify-content: center; }
+  span[data-mobile-only] { display: inline !important; }
+  [data-mobile-menu] { display: block !important; }
+}
